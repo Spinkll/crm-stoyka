@@ -1,0 +1,23 @@
+# Продакшен-вариант с PostgreSQL: docker compose up -d
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: crm
+      POSTGRES_PASSWORD: crm
+      POSTGRES_DB: crm
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+  app:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      DATABASE_URL: postgres://crm:crm@db:5432/crm
+      JWT_SECRET: change-me-to-a-long-random-string
+    depends_on:
+      - db
+    restart: unless-stopped
+volumes:
+  pgdata:
